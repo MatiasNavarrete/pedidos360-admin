@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  pedidos360-admin:
+    build: .
+    container_name: pedidos360-admin-container
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+      - SPRING_CLOUD_AZURE_SERVICEBUS_CONNECTION_STRING=Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=+KfC7BReo8KZlYU0J7rMTqNVEEjnZzYXZ+ASbKEgY/I=
+    restart: always
