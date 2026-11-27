@@ -8,3 +8,15 @@ spring:
     azure:
       servicebus:
         connection-string: "Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=+KfC7BReo8KZlYU0J7rMTqNVEEjnZzYXZ+ASbKEgY/I="
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+app:
+  kafka:
+    topicos:
+      admin-eventos: ${APP_KAFKA_TOPICO_ADMIN:admin-eventos}

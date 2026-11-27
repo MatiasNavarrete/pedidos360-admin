@@ -54,6 +54,10 @@
 			<artifactId>azure-messaging-servicebus</artifactId>
 			<version>7.17.4</version>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.kafka</groupId>
+			<artifactId>spring-kafka</artifactId>
+		</dependency>
 	</dependencies>
 
 	<build>
