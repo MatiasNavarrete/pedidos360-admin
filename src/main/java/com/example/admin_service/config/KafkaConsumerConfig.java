@@ -107,17 +107,21 @@ public class KafkaConsumerConfig {
 
         ConsumerRecordRecoverer recoverer = (record, ex) -> {
             Throwable causa = ex.getCause() != null ? ex.getCause() : ex;
-            log.error("Mensaje enviado a DLT. origen={} particion={} offset={} causa={}",
-                    record.topic(), record.partition(), record.offset(), causa.getMessage());
             String clave = record.key() == null ? null : String.valueOf(record.key());
+            log.error("Mensaje enviado a DLT. origen={} particion={} offset={} clave={} tipoError={} causa={}",
+                    record.topic(), record.partition(), record.offset(), clave,
+                    causa.getClass().getSimpleName(), causa.getMessage());
+
             ProducerRecord<String, String> dlt =
                     new ProducerRecord<>(topicoDlt, null, clave, String.valueOf(record.value()));
             dlt.headers().add("x-origen-topic", record.topic().getBytes(StandardCharsets.UTF_8));
             dlt.headers().add("x-origen-offset", String.valueOf(record.offset()).getBytes(StandardCharsets.UTF_8));
+            dlt.headers().add("x-tipo-error", causa.getClass().getSimpleName().getBytes(StandardCharsets.UTF_8));
             dlt.headers().add("x-error", String.valueOf(causa.getMessage()).getBytes(StandardCharsets.UTF_8));
             dltTemplate.send(dlt).whenComplete((r, e) -> {
                 if (e != null) {
-                    log.error("No se pudo escribir en la DLT: {}", e.getMessage());
+                    log.error("No se pudo escribir en la DLT: origen={} particion={} offset={} error={}",
+                            record.topic(), record.partition(), record.offset(), e.getMessage());
                 }
             });
         };
