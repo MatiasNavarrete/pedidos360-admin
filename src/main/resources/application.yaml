@@ -9,14 +9,20 @@ spring:
       servicebus:
         connection-string: "Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=+KfC7BReo8KZlYU0J7rMTqNVEEjnZzYXZ+ASbKEgY/I="
   kafka:
-    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      properties:
-        spring.json.add.type.headers: false
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9093}
 
 app:
   kafka:
+    replicas: ${APP_KAFKA_REPLICAS:2}
+    consumer:
+      group-id: admin-auditoria-group
     topicos:
+      pedidos: ${APP_KAFKA_TOPICO_PEDIDOS:pedidos-eventos}
+      estados: ${APP_KAFKA_TOPICO_ESTADOS:pedidos-estados}
+      catalogo: ${APP_KAFKA_TOPICO_CATALOGO:catalogo-eventos}
       admin-eventos: ${APP_KAFKA_TOPICO_ADMIN:admin-eventos}
+      dlt: ${APP_KAFKA_TOPICO_DLT:pedidos360-dlt}
+  azure:
+    puente:
+      habilitado: ${APP_PUENTE_AZURE_HABILITADO:true}
+      cola: ${APP_PUENTE_AZURE_COLA:cola-pedidos}
